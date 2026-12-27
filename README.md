@@ -17,11 +17,32 @@ LabScan 是一款 Windows 离线检验报告录入工具。它从屏幕照片提
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements-phase5.txt
-.venv\Scripts\python.exe phase5.py
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m labscan
 ```
 
 界面使用 PySide6。图像处理使用 OpenCV 和 NumPy，本地 OCR 使用 RapidOCR、PP-OCRv5 Mobile 和 ONNX Runtime，Excel 导出使用 OpenPyXL。模型随源码提供。
+
+## 目录结构
+
+| 路径 | 用途 |
+| --- | --- |
+| `labscan/` | 应用入口和实现 |
+| `labscan/ocr/` | 图像处理、OCR、表格解析和模型 |
+| `labscan/data/` | 患者记录、数据核对和 Excel 导出 |
+| `labscan/ui/` | 桌面界面、原图对照和交互 |
+| `labscan/diagnostics/` | 模拟报告和内置自检 |
+| `tests/` | 自动化回归测试 |
+| `scripts/` | Windows 打包和指南生成 |
+| `docs/` | 使用说明与核对规则 |
+
+在仓库根目录运行测试和构建命令。
+
+```powershell
+.venv\Scripts\python.exe -m unittest discover -s tests
+.venv\Scripts\python.exe -m PyInstaller scripts/LabScan98.spec
+.venv\Scripts\python.exe -m scripts.build_installer
+```
 
 ## 许可证
 
